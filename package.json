@@ -1,0 +1,12 @@
+{
+  "name": "maquette-boutique",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "serve": "node tests/serveur.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

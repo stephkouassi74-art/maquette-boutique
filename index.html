@@ -270,7 +270,7 @@ function avail(p){
 }
 const STAT = {attente:'En attente de paiement',payee:'Payée',prep:'En préparation',exp:'Expédiée',liv:'Livrée',ann:'Annulée',expi:'Expirée'};
 const NEXT = {payee:['prep','exp','liv'],prep:['exp','liv'],exp:['liv']};
-const ph = (p,extra) => `<div class="ph" style="--c1:${p.c1};--c2:${p.c2}" ${extra||''}>${p.img?`<img src="${p.img}" alt="">`:ICON[p.icon]||ICON.top}</div>`;
+const ph = (p,extra) => `<div class="ph" style="--c1:${p.c1};--c2:${p.c2}" ${extra||''}>${p.img?`<img src="${esc(p.img)}" alt="">`:ICON[p.icon]||ICON.top}</div>`;
 let refN = 4821;
 const newRef = () => 'CMD-20261025-' + (refN++);
 
@@ -514,7 +514,7 @@ function checkCart(){
     if(!v||v.stock===0){gone.push(p?p.name:'Un article');return false}
     if(c.qty>v.stock){c.qty=v.stock}
     return true});
-  S.cartWarn = gone.length?`${gone.join(', ')} vient d'être vendu et a été retiré de votre panier.`:'';
+  S.cartWarn = gone.length?`${gone.map(esc).join(', ')} vient d'être vendu et a été retiré de votre panier.`:'';
 }
 
 /* ---------- Actions ---------- */
@@ -583,7 +583,7 @@ document.addEventListener('submit',e=>{
     if(!f['f-accept']){S.err='Cochez la case des conditions de vente pour continuer.';render();return}
     // Réservation atomique : on vérifie tout avant de toucher au stock
     for(const c of cartLines()){const v=c.p.variants.find(v=>v.size===c.size);
-      if(!v||v.stock<c.qty){checkCart();S.view='checkout';S.err=`« ${c.p.name} » (${c.size}) vient d'être pris par une autre cliente et a été retiré du panier. Vos coordonnées sont conservées.`;render();return}}
+      if(!v||v.stock<c.qty){checkCart();S.view='checkout';S.err=`« ${esc(c.p.name)} » (${esc(c.size)}) vient d'être pris par une autre cliente et a été retiré du panier. Vos coordonnées sont conservées.`;render();return}}
     const items=cartLines().map(c=>({pid:c.pid,name:c.p.name,size:c.size,qty:c.qty,price:c.p.price}));
     items.forEach(i=>{byId(i.pid).variants.find(v=>v.size===i.size).stock-=i.qty});
     const z=ZONES[+f['f-zone']];
