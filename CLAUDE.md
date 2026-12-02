@@ -19,15 +19,15 @@ publiée sur GitHub Pages. Données d'exemple, paiement simulé.
 - Couleurs via les variables CSS de `:root`, avec le thème sombre.
 - Pas de nouvelle dépendance sans le justifier dans la PR.
 
-## Workflow (à suivre pour toute nouvelle demande)
-1. **architecte** : spécification et plan, validés par l'humain avant de coder.
-2. **developpeur** : implémentation sur une branche `feat/...` ou `fix/...`.
-3. **testeur** : tests Playwright pour chaque comportement nouveau ou corrigé.
-4. **securite** : audit de la branche (XSS, données personnelles, paiement).
-5. **relecteur** : revue finale, puis ouverture de la PR.
-La skill `/livrer-fonctionnalite` enchaîne ces étapes.
+## Workflow (plugin atelier, activé via .claude/settings.json)
+- Nouvelle fonctionnalité : `/livrer-fonctionnalite <demande ou n° d'issue>`
+- Bug : `/corriger-bug <description>`
+- Avant une mise en production : `/audit`, puis `/preparer-deploiement`
+- Incident : `/incident <symptôme>`
+- Sur GitHub : revue automatique des PR, `@claude` dans les issues et les PR, audit de sécurité chaque lundi,
+  surveillance quotidienne du site en ligne.
 
 ## Interdits
-- Jamais de push direct sur `main`, ni de fusion de PR sans accord humain.
+- Jamais de push direct ni de force-push sur `main`, ni de fusion de PR sans accord humain.
 - Jamais de secret (clé Jèko, token) dans le code : uniquement dans les secrets GitHub.
 - Ne jamais désactiver ni supprimer un test pour faire passer la CI.

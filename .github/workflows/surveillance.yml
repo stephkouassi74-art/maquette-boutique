@@ -1,0 +1,19 @@
+# Surveillance quotidienne de la production. À activer dès que le site est en ligne.
+name: Surveillance production
+on:
+  schedule:
+    - cron: '43 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+  actions: read
+  id-token: write
+jobs:
+  production:
+    uses: stephkouassi74-art/atelier-agents/.github/workflows/surveillance-production.yml@v1
+    with:
+      url: 'https://stephkouassi74-art.github.io/maquette-boutique/'
+      # Commande facultative de tests de bout en bout contre la production (la variable BASE_URL est fournie).
+      commande_e2e: 'npm test'
+    secrets: inherit

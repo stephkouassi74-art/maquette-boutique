@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "ask-technologies": {
+      "source": { "source": "github", "repo": "stephkouassi74-art/atelier-agents" }
+    }
+  },
+  "enabledPlugins": {
+    "atelier@ask-technologies": true
+  }
+}
